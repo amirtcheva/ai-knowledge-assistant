@@ -318,9 +318,29 @@ if "documents" in st.session_state:
                 answer = generate_answer(question, results)
 
                 st.markdown("### Answer")
-                st.write(answer)
 
-                st.markdown("### Retrieved sources")
+                with st.container(border=True):
+                    st.markdown("**Knowledge Assistant**")
+                    st.write(answer)
+
+                st.markdown("### Supporting evidence")
+
+                for index, result in enumerate(results):
+
+                    source_index = result["index"]
+                    source_name = st.session_state.sources[source_index]
+
+                    with st.container(border=True):
+                        st.markdown(
+                            f"**Source {index + 1} · {source_name}**"
+                        )
+
+                        st.caption(
+                            f"Relevance score: {result['score']:.3f}"
+                        )
+
+                        st.write(result["text"])
+
 
                 for index, result in enumerate(results):
 
