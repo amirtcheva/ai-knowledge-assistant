@@ -1,0 +1,11 @@
+COMPANY SECURITY POLICY
+
+Employees must use multi-factor authentication.
+
+Company passwords must never be shared.
+
+Sensitive customer information must not be uploaded
+to unapproved external applications.
+
+Security incidents must be reported to the IT
+security team immediately.
