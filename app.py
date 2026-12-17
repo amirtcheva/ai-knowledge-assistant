@@ -1,10 +1,18 @@
 
-from storage import initialize_database, save_documents, load_documents
 import streamlit as st
+
+from storage import (
+    initialize_database,
+    save_documents,
+    load_documents,
+    delete_document
+)
 
 from document_processor import extract_text, chunk_text
 from vector_store import create_embeddings, search_documents
 from rag import generate_answer
+
+
 
 # Initialize persistent storage
 initialize_database()
@@ -13,12 +21,9 @@ initialize_database()
 if "documents" not in st.session_state:
     documents, sources, embeddings = load_documents()
 
-    if documents:
-        st.session_state.documents = documents
-        st.session_state.sources = sources
-        st.session_state.embeddings = embeddings
-        save_documents(documents, sources, embeddings)
-
+    st.session_state.documents = documents
+    st.session_state.sources = sources
+    st.session_state.embeddings = embeddings
 
 
 st.set_page_config(
@@ -250,8 +255,26 @@ with st.sidebar:
 
         st.markdown("### Document library")
 
+
         for source in unique_sources:
-            st.markdown(f"📄 {source}")
+            col1, col2 = st.columns([4, 1])
+
+            with col1:
+                st.markdown(f"📄 {source}")
+
+            with col2:
+                if st.button("✕", key=f"delete_{source}"):
+                    delete_document(source)
+
+                    # Reload documents from the database
+                    documents, sources, embeddings = load_documents()
+
+                    st.session_state.documents = documents
+                    st.session_state.sources = sources
+                    st.session_state.embeddings = embeddings
+
+                    st.rerun()
+
 
     else:
         st.info("No documents indexed yet.")
@@ -275,7 +298,55 @@ uploaded_files = st.file_uploader(
     accept_multiple_files=True
 )
 
-if uploaded_files and st.button("Process documents"):
+if uploaded_files and st.button(
+    "Process documents",
+    key="process_documents_button"
+):
+    new_documents = []
+    new_sources = []
+
+    with st.spinner("Reading and processing documents..."):
+
+        try:
+            for file in uploaded_files:
+                text = extract_text(file)
+                chunks = chunk_text(text)
+
+                new_documents.extend(chunks)
+                new_sources.extend([file.name] * len(chunks))
+
+            if not new_documents:
+                st.error("No readable text found.")
+                st.stop()
+
+            new_embeddings = create_embeddings(new_documents)
+
+            # Save new documents to SQLite
+            save_documents(
+                new_documents,
+                new_sources,
+                new_embeddings
+            )
+
+            # Reload everything, including previous documents
+            documents, sources, embeddings = load_documents()
+
+            st.session_state.documents = documents
+            st.session_state.sources = sources
+            st.session_state.embeddings = embeddings
+
+            st.success(
+                f"Successfully processed {len(new_documents)} chunks "
+                f"from {len(uploaded_files)} documents."
+            )
+
+            st.rerun()
+
+        except Exception as error:
+            st.error(f"Processing error: {error}")
+
+
+# if uploaded_files and st.button("Process documents"):
 
     documents = []
     sources = []
@@ -320,8 +391,7 @@ if "documents" in st.session_state:
         "What would you like to know?"
     )
 
-    if st.button("Ask AI") and question.strip():
-
+if st.button("Ask AI", key="ask_ai_button") and question.strip():
         with st.spinner("Searching documents and generating answer..."):
 
             try:
