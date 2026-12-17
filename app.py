@@ -1,9 +1,23 @@
 
+from storage import initialize_database, save_documents, load_documents
 import streamlit as st
 
 from document_processor import extract_text, chunk_text
 from vector_store import create_embeddings, search_documents
 from rag import generate_answer
+
+# Initialize persistent storage
+initialize_database()
+
+# Restore previously saved documents
+if "documents" not in st.session_state:
+    documents, sources, embeddings = load_documents()
+
+    if documents:
+        st.session_state.documents = documents
+        st.session_state.sources = sources
+        st.session_state.embeddings = embeddings
+        save_documents(documents, sources, embeddings)
 
 
 
@@ -227,6 +241,9 @@ with st.sidebar:
 
         unique_sources = list(
             dict.fromkeys(st.session_state.sources)
+        )
+        st.caption(
+             f"{len(st.session_state.documents)} searchable chunks"
         )
 
         st.caption(f"{len(unique_sources)} documents indexed")
