@@ -110,8 +110,6 @@ The application uses retrieved document evidence rather than relying on the lang
 
 ## Author
 
-## Author
-
 **Developed by Alexandra Mirtcheva**
 
 Independently developed as a portfolio project using AI-assisted coding and debugging. AI tools served as development collaborators throughout implementation, while the project involved hands-on architecture, code integration, troubleshooting, testing, and refinement.
