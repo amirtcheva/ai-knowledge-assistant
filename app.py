@@ -225,7 +225,16 @@ st.markdown("""
     border-color: #526782 !important;
 }
 
+/* Chat message readability */
+.stChatMessage {
+    color: #1f2937 !important;
+}
 
+.stChatMessage p,
+.stChatMessage li,
+.stChatMessage span {
+    color: #1f2937 !important;
+}
 
 </style>
 """, unsafe_allow_html=True)
@@ -379,68 +388,61 @@ if uploaded_files and st.button(
         except Exception as error:
             st.error(f"Processing error: {error}")
 
+# Initialize conversation history
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+if st.button("Clear conversation"):
+    st.session_state.messages = []
+    st.rerun()
 
 # Question and answer interface
 if "documents" in st.session_state:
 
     st.divider()
 
-    st.subheader("Ask your documents")
 
-    question = st.text_input(
-        "What would you like to know?"
-    )
+st.subheader("Ask your documents")
 
-if st.button("Ask AI", key="ask_ai_button") and question.strip():
-        with st.spinner("Searching documents and generating answer..."):
+# Display previous conversation messages
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
 
-            try:
-                results = search_documents(
-                    question,
-                    st.session_state.documents,
-                    st.session_state.embeddings,
-                    top_k=3
-                )
-
-                answer = generate_answer(question, results)
-
-                st.markdown("### Answer")
-
-                with st.container(border=True):
-                    st.markdown("**Knowledge Assistant**")
-                    st.write(answer)
-
-                st.markdown("### Supporting evidence")
-
-                for index, result in enumerate(results):
-
-                    source_index = result["index"]
-                    source_name = st.session_state.sources[source_index]
-
-                    with st.container(border=True):
-                        st.markdown(
-                            f"**Source {index + 1} · {source_name}**"
-                        )
-
-                        st.caption(
-                            f"Relevance score: {result['score']:.3f}"
-                        )
-
-                        st.write(result["text"])
+question = st.chat_input("Ask a question about your documents...")
 
 
-                for index, result in enumerate(results):
 
-                    source_index = result["index"]
 
-                    with st.expander(
-                        f"Source {index + 1} | "
-                        f"Similarity: {result['score']:.3f}"
-                    ):
-                        st.write(
-                            st.session_state.sources[source_index]
-                        )
-                        st.write(result["text"])
+if question:
 
-            except Exception as error:
-                st.error(f"Answer generation error: {error}")
+    st.session_state.messages.append({
+        "role": "user",
+        "content": question
+    })
+
+    with st.spinner("Searching documents and generating answer..."):
+        try:
+            results = search_documents(
+                question,
+                st.session_state.documents,
+                st.session_state.embeddings,
+                sources=st.session_state.sources,
+                top_k=3
+            )
+
+            answer = generate_answer(
+                question,
+                results,
+                st.session_state.messages[:-1]
+            )
+
+            st.session_state.messages.append({
+                "role": "assistant",
+                "content": answer
+            })
+
+            st.rerun()
+
+        except Exception as error:
+            st.error(f"Answer generation error: {error}")

@@ -1,4 +1,3 @@
-
 import ollama
 import numpy as np
 
@@ -16,7 +15,7 @@ def create_embeddings(texts):
     return np.array(response.embeddings)
 
 
-def search_documents(question, documents, embeddings, top_k=3):
+def search_documents(question, documents, embeddings, sources=None, top_k=3):
     """Find document chunks most relevant to a question."""
 
     question_embedding = create_embeddings([question])[0]
@@ -37,8 +36,11 @@ def search_documents(question, documents, embeddings, top_k=3):
     return [
         {
             "text": documents[i],
+            "source": sources[i] if sources else "Uploaded document",
             "score": float(scores[i]),
             "index": int(i)
         }
         for i in best_indices
     ]
+
+    print("DEBUG — SOURCES RECEIVED:", sources)
