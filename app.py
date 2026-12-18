@@ -431,11 +431,14 @@ if question:
                 top_k=3
             )
 
-            answer = generate_answer(
-                question,
-                results,
-                st.session_state.messages[:-1]
-            )
+            if not results:
+                answer = "I cannot find sufficient evidence in the uploaded documents."
+            else:
+                answer = generate_answer(
+                    question,
+                    results,
+                    st.session_state.messages[:-1]
+                )
 
             st.session_state.messages.append({
                 "role": "assistant",
@@ -446,3 +449,7 @@ if question:
 
         except Exception as error:
             st.error(f"Answer generation error: {error}")
+
+
+if "debug_results" in st.session_state:
+    st.write("DEBUG — Retrieved results:", st.session_state["debug_results"])

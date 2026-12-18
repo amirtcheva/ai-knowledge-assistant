@@ -15,8 +15,11 @@ def create_embeddings(texts):
     return np.array(response.embeddings)
 
 
-def search_documents(question, documents, embeddings, sources=None, top_k=3):
-    """Find document chunks most relevant to a question."""
+def search_documents(question, documents, embeddings, sources=None, top_k=3, threshold=0.25):
+    """Find relevant document chunks using cosine similarity."""
+
+    if not documents or embeddings.size == 0:
+        return []
 
     question_embedding = create_embeddings([question])[0]
 
@@ -30,8 +33,11 @@ def search_documents(question, documents, embeddings, sources=None, top_k=3):
         )
     )
 
-    # Return highest-scoring chunks
-    best_indices = np.argsort(scores)[::-1][:top_k]
+    # Keep only results above the relevance threshold
+    best_indices = [
+        i for i in np.argsort(scores)[::-1]
+        if scores[i] >= threshold
+    ][:top_k]
 
     return [
         {
@@ -42,5 +48,3 @@ def search_documents(question, documents, embeddings, sources=None, top_k=3):
         }
         for i in best_indices
     ]
-
-    print("DEBUG — SOURCES RECEIVED:", sources)
