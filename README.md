@@ -4,6 +4,10 @@ A local AI-powered document assistant that allows users to upload PDF and TXT fi
 
 Built with Python, Streamlit, Ollama, and Retrieval-Augmented Generation (RAG).
 
+## Application Preview
+
+![AI Knowledge Assistant Screenshot](screenshots/app-demo.png)
+
 ## Features
 
 - Upload PDF and TXT documents.
