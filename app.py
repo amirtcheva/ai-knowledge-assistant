@@ -312,6 +312,20 @@ st.markdown("""
     -webkit-text-fill-color: #263B59 !important;
 }
 
+/* Fix chat question input contrast */
+[data-testid="stChatInputTextArea"] {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    background-color: #263B59 !important;
+    caret-color: #FFFFFF !important;
+}
+
+[data-testid="stChatInputTextArea"]::placeholder {
+    color: #CBD5E1 !important;
+    -webkit-text-fill-color: #CBD5E1 !important;
+    opacity: 1 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
