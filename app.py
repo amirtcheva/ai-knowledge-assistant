@@ -277,6 +277,27 @@ st.markdown("""
     color: #FFFFFF !important;
 }
 
+/* Force uploaded file card text to be readable */
+[data-testid="stFileUploaderFile"] {
+    background: #FFFFFF !important;
+    color: #263B59 !important;
+}
+
+[data-testid="stFileUploaderFile"] * {
+    color: #263B59 !important;
+    -webkit-text-fill-color: #263B59 !important;
+}
+
+[data-testid="stFileUploaderFile"] svg {
+    color: #263B59 !important;
+    fill: none !important;
+}
+
+/* Preserve the remove button styling */
+[data-testid="stFileUploaderFile"] button {
+    background-color: #FFFFFF !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
