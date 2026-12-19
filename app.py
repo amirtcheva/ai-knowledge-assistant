@@ -298,6 +298,20 @@ st.markdown("""
     background-color: #FFFFFF !important;
 }
 
+/* Fix uploaded document filename */
+[data-testid="stFileChipName"] {
+    color: #263B59 !important;
+    -webkit-text-fill-color: #263B59 !important;
+    font-weight: 600 !important;
+}
+
+/* Fix uploaded document size and metadata */
+[data-testid="stFileUploaderFile"] small,
+[data-testid="stFileUploaderFile"] span {
+    color: #263B59 !important;
+    -webkit-text-fill-color: #263B59 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
