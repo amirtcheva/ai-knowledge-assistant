@@ -1,6 +1,13 @@
 
 import streamlit as st
 
+st.set_page_config(
+    page_title="Enterprise AI Knowledge Assistant",
+    page_icon="🧠",
+    layout="wide"
+)
+
+
 from storage import (
     initialize_database,
     save_documents,
@@ -21,17 +28,20 @@ initialize_database()
 if "documents" not in st.session_state:
     documents, sources, embeddings = load_documents()
 
+    # Check whether saved embeddings use the current model.
+    if documents:
+        test_embedding = create_embeddings([documents[0]])
+
+        if (
+            embeddings.ndim != 2
+            or embeddings.shape[1] != test_embedding.shape[1]
+        ):
+            embeddings = create_embeddings(documents)
+            save_documents(documents, sources, embeddings)
+
     st.session_state.documents = documents
     st.session_state.sources = sources
     st.session_state.embeddings = embeddings
-
-
-st.set_page_config(
-    page_title="Enterprise AI Knowledge Assistant",
-    page_icon="🧠",
-    layout="wide"
-)
-
 
 st.markdown("""
 <style>
@@ -234,6 +244,37 @@ st.markdown("""
 .stChatMessage li,
 .stChatMessage span {
     color: #1f2937 !important;
+}
+
+/* Final file uploader contrast fix */
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] {
+    background-color: #FFFFFF !important;
+    color: #263B59 !important;
+    border: 1px solid #D6DFEB !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] * {
+    background-color: transparent !important;
+    color: #263B59 !important;
+}
+
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] {
+    background-color: #FFFFFF !important;
+    border: 1px dashed #9AACC5 !important;
+    border-radius: 12px !important;
+    outline: none !important;
+}
+
+[data-testid="stFileUploader"] button {
+    background-color: #2457A7 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+}
+
+[data-testid="stFileUploader"] button * {
+    color: #FFFFFF !important;
 }
 
 </style>
