@@ -300,8 +300,8 @@ st.markdown("""
 
 /* Fix uploaded document filename */
 [data-testid="stFileChipName"] {
-    color: #263B59 !important;
-    -webkit-text-fill-color: #263B59 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     font-weight: 600 !important;
 }
 
