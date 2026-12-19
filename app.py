@@ -326,6 +326,27 @@ st.markdown("""
     opacity: 1 !important;
 }
 
+/* Chat question input - light background */
+[data-testid="stChatInputTextArea"] {
+    background-color: #FFFFFF !important;
+    color: #263B59 !important;
+    -webkit-text-fill-color: #263B59 !important;
+    caret-color: #263B59 !important;
+}
+
+[data-testid="stChatInputTextArea"]::placeholder {
+    color: #718096 !important;
+    -webkit-text-fill-color: #718096 !important;
+    opacity: 1 !important;
+}
+
+/* Chat input surrounding container */
+[data-testid="stChatInput"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D6DFEB !important;
+    border-radius: 12px !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
