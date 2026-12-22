@@ -8,6 +8,10 @@ Built with Python, Streamlit, Ollama, and Retrieval-Augmented Generation (RAG).
 
 ![AI Knowledge Assistant Screenshot](screenshots/app-demo.png)
 
+## Live Demo
+
+[Try the AI Knowledge Assistant](https://ai-knowledge-assistant-1.streamlit.app)
+
 ## Features
 
 - Upload PDF and TXT documents.
@@ -112,9 +116,7 @@ The application uses retrieved document evidence rather than relying on the lang
 - Support for additional document formats.
 - Automated evaluation of retrieval accuracy and answer grounding.
 
-## Author
-
-**Developed by Alexandra Mirtcheva**
+## Independent Software Project
 
 Independently developed as a portfolio project using AI-assisted coding and debugging. AI tools served as development collaborators throughout implementation, while the project involved hands-on architecture, code integration, troubleshooting, testing, and refinement.
 
