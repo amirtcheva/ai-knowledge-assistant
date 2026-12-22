@@ -1,1 +1,11 @@
-AI information.
+AI Tool Usage and Security Guidelines
+
+1. Employees may use only company-approved AI tools for work-related tasks.
+
+2. Employees must never enter confidential company information, customer data, passwords, or sensitive business information into public AI tools.
+
+3. AI-generated content must be reviewed by an employee for accuracy before being used or shared.
+
+4. Employees are responsible for verifying AI-generated facts, code, and recommendations.
+
+5. AI tools must not be used to make final decisions about hiring, employee performance, or customer eligibility without human review.

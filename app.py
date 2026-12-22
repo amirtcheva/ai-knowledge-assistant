@@ -28,7 +28,6 @@ initialize_database()
 if "documents" not in st.session_state:
     documents, sources, embeddings = load_documents()
 
-    # Check whether saved embeddings use the current model.
     if documents:
         test_embedding = create_embeddings([documents[0]])
 
@@ -38,10 +37,10 @@ if "documents" not in st.session_state:
         ):
             embeddings = create_embeddings(documents)
             save_documents(documents, sources, embeddings)
-
     st.session_state.documents = documents
     st.session_state.sources = sources
     st.session_state.embeddings = embeddings
+
 
 st.markdown("""
 <style>
@@ -246,107 +245,6 @@ st.markdown("""
     color: #1f2937 !important;
 }
 
-/* Final file uploader contrast fix */
-[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] {
-    background-color: #FFFFFF !important;
-    color: #263B59 !important;
-    border: 1px solid #D6DFEB !important;
-    border-radius: 10px !important;
-}
-
-[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] * {
-    background-color: transparent !important;
-    color: #263B59 !important;
-}
-
-[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] {
-    background-color: #FFFFFF !important;
-    border: 1px dashed #9AACC5 !important;
-    border-radius: 12px !important;
-    outline: none !important;
-}
-
-[data-testid="stFileUploader"] button {
-    background-color: #2457A7 !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 8px !important;
-}
-
-[data-testid="stFileUploader"] button * {
-    color: #FFFFFF !important;
-}
-
-/* Force uploaded file card text to be readable */
-[data-testid="stFileUploaderFile"] {
-    background: #FFFFFF !important;
-    color: #263B59 !important;
-}
-
-[data-testid="stFileUploaderFile"] * {
-    color: #263B59 !important;
-    -webkit-text-fill-color: #263B59 !important;
-}
-
-[data-testid="stFileUploaderFile"] svg {
-    color: #263B59 !important;
-    fill: none !important;
-}
-
-/* Preserve the remove button styling */
-[data-testid="stFileUploaderFile"] button {
-    background-color: #FFFFFF !important;
-}
-
-/* Fix uploaded document filename */
-[data-testid="stFileChipName"] {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    font-weight: 600 !important;
-}
-
-/* Fix uploaded document size and metadata */
-[data-testid="stFileUploaderFile"] small,
-[data-testid="stFileUploaderFile"] span {
-    color: #263B59 !important;
-    -webkit-text-fill-color: #263B59 !important;
-}
-
-/* Fix chat question input contrast */
-[data-testid="stChatInputTextArea"] {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    background-color: #263B59 !important;
-    caret-color: #FFFFFF !important;
-}
-
-[data-testid="stChatInputTextArea"]::placeholder {
-    color: #CBD5E1 !important;
-    -webkit-text-fill-color: #CBD5E1 !important;
-    opacity: 1 !important;
-}
-
-/* Chat question input - light background */
-[data-testid="stChatInputTextArea"] {
-    background-color: #FFFFFF !important;
-    color: #263B59 !important;
-    -webkit-text-fill-color: #263B59 !important;
-    caret-color: #263B59 !important;
-}
-
-[data-testid="stChatInputTextArea"]::placeholder {
-    color: #718096 !important;
-    -webkit-text-fill-color: #718096 !important;
-    opacity: 1 !important;
-}
-
-/* Chat input surrounding container */
-[data-testid="stChatInput"] {
-    background-color: #FFFFFF !important;
-    border: 1px solid #D6DFEB !important;
-    border-radius: 12px !important;
-}
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -539,7 +437,7 @@ if question:
                 st.session_state.documents,
                 st.session_state.embeddings,
                 sources=st.session_state.sources,
-                top_k=3
+                top_k=2
             )
 
             if not results:
